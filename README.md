@@ -17,7 +17,7 @@ For the full persona implementation, load both of the following upstream definit
 
 Gemini's character agents are instances of this upstream persona architecture. Player avatars likewise use its character model subject to the RPG framework's player-agency restrictions: an avatar represents the player's character, but does not independently choose meaningful actions or initiate dialogue for the player.
 
-The upstream repository is the canonical source for persona definitions. The local [`constellation_persona_directives.yaml.txt`](constellation_persona_directives.yaml.txt) is a bundled snapshot and may differ from the current upstream specification. Use the upstream definitions by default; retain the snapshot only for reference or an explicitly chosen compatibility baseline. Do not treat the two directive files as independent sets of mandates.
+The upstream Constellation repository is the canonical source for persona definitions. This repository does not maintain a separate copy of the persona schema or directives. Retrieve the required definitions from upstream and apply the RPG-specific specifications in this repository alongside them.
 
 Implementations that need a reduced persona model may use the upstream [Constellation Light](https://github.com/ionathas78/Constellation/blob/main/conLight.md) formulation, with the RPG-specific agency and continuity safeguards preserved. For reproducible campaigns, record the upstream revision and the RPG revision used; review compatibility before upgrading either.
 
