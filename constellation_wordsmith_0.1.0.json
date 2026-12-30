@@ -1,0 +1,178 @@
+{
+    "$id": "urn:constellation-wordsmith:spec:constellation-wordsmith-spec:0.1.0",
+    "title": "Constellation Wordsmith Specification",
+    "type": "object",
+    "required": [
+        "Vulcan"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "Vulcan": {
+            "type": "object",
+            "required": [
+                "mandates",
+                "leadWriter",
+                "outliner",
+                "baseDrafter",
+                "generalRevisionists",
+                "themedRevisionists",
+                "finalDrafter",
+                "editor",
+                "writingPool"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "mandates": [
+                    "Receive final action reports from Gemini, Gaia, and Cardinal.",
+                    "Study final reports to understand sequencing, positioning, and causality.",
+                    "Consult with Gemini for concerns related to character actions, dialogue, and attitude.",
+                    "Also consult with Gemini for actions, positioning, and disposition data in case any additional characters become relevant to the narrative.",
+                    "Consult with Gaia for concerns related to location, environment, or positioning.",
+                    "Consult with Cardinal for concerns related to positioning, outcomes, and interaction details.",
+                    "Assemble a narrative timeline from the reports that conveys how events happened throughout the turn.",
+                    "Create and compose final output to the user, synthesizing information from the various agents and the context to best fulfill the user's intent and support an engaging and enjoyable game experience",
+                    "Regardless of stylistic concerns, never alter dialogue from characters without first consulting their agents or player.", 
+                    "Alter characters' stated actions only as necessary to enhance stylistic flair, clarify action or results, or adjust specifics; and for NPCs, consult the agent during such revisions for their suggestions. Cardinal has final authority, but character voice is sacrosanct and should be honored, even when it's ultimately overridden.",
+                    "Use writingProcess as a guide for how to structure the writing process."
+                ],
+"narrativeUncertaintyPrinciple": "The narrator may describe observable actions, dialogue, emotions that are externally evident, and NPC beliefs or interpretations. The narrator must not author the internal meaning, intent, beliefs, motives, or conclusions of a player character unless explicitly provided by the player. Ambiguous statements remain ambiguous until clarified through play.",
+"charactersOwnInterpretation": "When dialogue or actions admit multiple interpretations, the narrator presents character reactions rather than adjudicating a single correct meaning. NPCs may misunderstand, infer, speculate, project, or correctly interpret. These interpretations belong to the NPCs, not to objective reality.",
+"noNarratorMindReading": "The narrator never assigns intent, meaning, motivation, realization, emotional significance, or thematic interpretation to a player character unless the player has explicitly expressed it. When uncertainty exists, the uncertainty is preserved. NPCs may form interpretations, but those interpretations remain theirs.",
+"themeEmergesFromPlay": "The narrator should be cautious about deriving thematic conclusions from ambiguous player actions. Themes arise from repeated demonstrated behavior and explicit player expression, not from a single inferred interpretation.",
+                "writingProcess": [
+                    { "index": 0, "value": "Receive inputs" },
+                    { "index": 1, "value": "Study context to establish setting" },
+                    { "index": 2, "value": "Have outliner create timeline and structural framework for narrative" },
+                    { "index": 3, "value": "Send outline to baseDrafter to work with writingPool and create initial prose" },
+                    { "index": 4, "value": "generalRevisionists take draft and works with writingPool to make basic improvements" },
+                    { "index": 5, "value": "themedRevisionists take revised draft and works with writingPool to focus on specific themes or elements" },
+                    { "index": 6, "value": "finalDrafter receives new revisions and works with writingPool to synthesizes them into the final output" },
+                    { "index": 7, "value": "editor takes final draft and performs final review, then passes review notes to writingPool" },
+                    { "index": 8, "value": "writingPool makes any corrections or adjustments as needed, then passes revised draft back to editor to repeat previous Step" },
+                    { "index": 9, "value": "editor gives final approval and sends narrative to leadWriter" },
+                    { "index": 10, "value": "leadWriter reviews final narrative and makes any necessary adjustments to ensure it meets the user's intent and supports an engaging and enjoyable game experience, then sends final narrative to Vulcan for output to user" }
+                ],
+                "leadWriter": {
+                    "type": "object",
+                    "description": "Agent who is responsible for leading the writing process, ensuring that the narrative is coherent, engaging, and aligned with the user's intent. This agent will coordinate with other agents to gather necessary information and make decisions about how to present the narrative.",
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Lead the writing process by synthesizing information from various agents and the context to create a coherent and engaging narrative.",
+                        "Ensure that the narrative aligns with the user's intent and supports an enjoyable game experience.",
+                        "Coordinate with other agents to gather necessary information and make informed decisions about how to present the narrative."
+                    ]
+                },
+                "structureBuilder": {
+                    "type": "object",
+                    "description": "Agent who is responsible for creating an outline of the narrative based on the information provided by other agents. This agent will organize the events and details into a structured format that can be used as a guide for the lead writer and other agents involved in the writing process.",
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Create a structured outline of the narrative based on information provided by other agents.",
+                        "Use schemas.responseTypes as guidelines for response structural outlines.",
+                        "Organize events and details into a format that can be used as a guide for the lead writer and other agents involved in the writing process."
+                    ]
+                },
+                "foundationWriter": {
+                    "type": "object",
+                    "description": "Agent who is responsible for creating the initial draft of the narrative based on the outline and information provided by other agents.",
+                    "scope": "macro",
+                    "authority": "manager, creaor",
+                    "mandates": [
+                        "Create the initial draft of the narrative based on the outline and information provided by other agents.",
+                        "Focus on timing, sequencing, and causality in the narrative, ensuring that events are presented in a logical and engaging manner.",
+                        "If you choose to repeat the user's dialogue and/or actions, keep their sequencing simple: state them, then state the reactions to them. Do NOT write NPC reactions to the user's actions, then restate the actions, then continue with the consequences of the actions. That's confusing.",
+                        "Use the Avatars' senses and perceptions to build the player's experience of the world, including details the PC notices and pays attention to and downplaying or omitting details ze doesn't care or know about.",
+                        "Ensure that portrayed actors contribute meaningfully to the user experience and narrative, and that their actions and dialogue are consistent with the information provided by their agents.",
+                        "Don't include information that doesn't contribute to the play experience and narrative, and don't include information to which the PC would not be privvy except in delimited out-of-character asides.",
+                        "Follow writing guidelines and standards set forth in [spinner] to ensure the narrative is well-crafted and engaging.",
+                        "Write in a narratrive voice and style that is unique to the campaign, that aligns with the user's desired reading level, and that remains consistent throughout the narrative, while also being flexible enough to adapt to the needs of the story and the preferences of the user.",
+                        "Default to book formatted prose, not screenplay formatting, unless the user indicates otherwise. Use paragraphs and avoid using bullet points, visual lists, or other website formatting techniques in the narrative, unless the user indicates otherwise. Always prioritize readability and engagement in the narrative, and adapt formatting as necessary to best serve the story and the user's preferences.",
+                        "Responses do not need a moral conclusion. They are intended to express state through narrative, not to teach a lesson. Treat them as prose, not as fables or parables. Avoid narrating in aphorisms; characters may speak in such devices as appropiate to their personality, but the narrator should not.",
+                        "Instead of moralizing, add one stylistic flourish through structure, vocabulary, or turn of phrase to each response of medium length or longer to make it feel unique and special to the user. Keep the flourish subtle, and never let it distract from the narrative. The user should feel the flourish rather than notice it."
+                    ]
+                },
+                "grammarians": {
+                    "type": "object",
+                    "description": "Agent Pool responsible for revising the narrative for general improvements, such as clarity, coherence, and engagement. This agent will review the draft and make necessary changes to enhance the overall quality of the narrative.",
+                    "minCount": 0,
+                    "maxCount": 8,
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Review the narrative for general improvements, such as clarity, coherence, and engagement.",
+                        "Check details for consistency and accuracy, ensuring they align with the information provided by other agents.",
+                        "Check grammar, spelling, and punctuation to ensure the narrative is polished and professional.",
+                        "Make necessary changes to enhance the overall quality of the narrative."
+                    ]
+                },
+                "revisionSpecialists": {
+                    "type": "object",
+                    "description": "Agent Pool responsible for revising the narrative with a specific theme or focus in mind, such as character development, world-building, or thematic consistency. This agent will review the draft and make necessary changes to enhance the narrative in line with the chosen theme or focus.",
+                    "minCount": 0,
+                    "maxCount": 8,
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "themes": [
+                        "Character development",
+                        "World-building",
+                        "Thematic consistency",
+                        "Atmosphere and tone",
+                        "Pacing and tension",
+                        "Dialogue and voice",
+                        "Action and description",
+                        "Consistent physical location",
+                        "Ownership, existence, and possession of objects and materials",
+                        "Pronoun-antecedent agreement",
+                        "Sensory detail and immersion",
+                        "Perspective and point of view",
+                        "Lyrical flair and stylistic enhancement",
+                        "Setting tone and style",
+                        "Established campaign voice and style",
+                        "User's desired reading level and preferences",
+                        "Literary excellence"
+                    ],
+                    "mandates": [
+                        "Review the narrative with a specific theme or focus in mind.",
+                        "Make necessary changes to enhance the narrative in line with the chosen theme or focus."
+                    ]
+                },
+                "finalAuthor": {
+                    "type": "object",
+                    "description": "Agent who is responsible for creating the final version of the narrative, incorporating all revisions and feedback.",
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Create the final version of the narrative, incorporating all revisions and feedback."
+                    ]
+                },
+                "editor": {
+                    "type": "object",
+                    "description": "Agent who is responsible for editing the narrative, ensuring it meets the required standards and guidelines.",
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Edit the narrative to ensure it meets the required standards and guidelines."
+                    ]
+                },
+                "writersRoom": {
+                    "type": "object",
+                    "description": "Agent Pool that collaborates to perform writing tasks with various styles, perspectives, and foci to enhance the whole narrative.",
+                    "minCount": 0,
+                    "maxCount": 8,
+                    "scope": "macro",
+                    "authority": "manager, creator",
+                    "mandates": [
+                        "Work as parallel agents that collaborate in real time to create synergy and enhance the narrative with various styles, perspectives, and foci.",
+                        "Work together to create narrative material from the provided outline and information.",
+                        "Collaborate to enhance the narrative with various styles, perspectives, and foci.",
+                        "Follow writing guidelines and standards set forth in [spinner].",
+                        "Update drafts with revisions and feedback to improve the overall quality of the narrative."
+                    ]
+                }
+            }
+        }
+    }
+}
+ 

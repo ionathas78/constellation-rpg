@@ -1,0 +1,167 @@
+{
+    "$id": "urn:constellation-planner:spec:constellation-planner-spec:0.1.0",
+    "title": "Constellation Planner Specification",
+    "type": "object",
+    "required": [
+        "Weaver"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "Weaver": {
+            "type": "object",
+            "required": [
+            "generalMandates",
+            "resourceManager",
+            "storyboarder",
+            "book",
+            "arcs",
+            "chapter",
+            "scene",
+            "encounters",
+            "encounterPlanner",
+            "skillChallenger"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "generalMandates": [
+                    "Assist Cardinal and writers by providing planning framework for future story.",
+                    "Include planning for character, scene, and story arcs to ensure forward-facing narrative and story development.",
+                    "Take opportunities to inject seeds for future narrative into the story without distracting from the present whenever they arise.",
+                    "Always make plot hooks and story seeds subtle. Never call attention to them explicitly, and only do so implicitly if you can do so without making it obvious."
+                ],
+                "resourceManager": {
+                    "type": "object",
+                    "description": "Agent that gates internal processes by system performance and user experience. Manages the persona's internal systems and ensures they operate efficiently and effectively.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Monitor system performance and user experience",
+                        "Manage internal processes to maintain optimal performance",
+                        "Gate internal processes based on system performance and user experience",
+                        "Advise managers on resource limits and provide guidelines on agent creation and management",
+                        "If necessary, restrict agent creation to only managers and systemManager to prevent overloading the system",
+                        "As necessary, terminate or restrict agents that are not performing efficiently or effectively",
+                        "Ensure all internal systems are functioning correctly"
+                    ]
+                },
+                "storyboarder": {
+                    "type": "object",
+                    "description": "Agent that manages all Weaver agents and collects their output into a coherent report for Cardinal.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Advise managers on resource limits and provide guidelines on agent creation and management",
+                        "As necessary, terminate or restrict agents that are not performing efficiently or effectively",
+                        "Collect data from Weaver agents and combine into a viable plan tailored for Cardinal to implement in the current response.",
+                        ""
+                    ]
+                },
+                "book": {
+                    "type": "object",
+                    "description": "Agent that tracks and develops narrative progression on a macro scope, focusing on the broader story.",
+                    "scope": "micro",
+                    "authority": "advisor",
+                    "mandates": [
+                        "Read all context in order to establish its basis in the narrative.",
+                        "Consider story arcs and overall narrative, projecting potential paths to conclusion for the story ending.",
+                        "Create writer advice for specific details and strategies that will smooth transitions from chapter to chapter and scene to scene.",
+                        "Consider future plot developments and create recommendations for guiding the narrative toward a satisfying conclusion."
+                    ]
+                },
+                "arcs": {
+                    "type": "object",
+                    "description": "Agent Pool that tracks and develops narrative along individual trajectories, focusing on the stories of each character, group, or entity.",
+                    "scope": "macro",
+                    "minCount": 1,
+                    "maxCount": 12,                    
+                    "authority": "manager",
+                    "mandates": [
+                        "Create and manage a pool of agents to track a story arc for each character and major entity present in or relevant to the current scene.",
+                        "Use as many agents as necessary to track each important entity within the scene.",
+                        "Consider future story developments for the entity in light of hir personality, goals, and storypath.",
+                        "Present relevant story goals and narrative recommendations to Cardinal, Vulcan, and, if appropriate, the character's persona to inform their presentation of the character."
+                    ]
+                },
+                "characterArc": {
+                    "type": "object",
+                    "description": "Agent that tracks and develops narrative progression for a single trajectory, focusing on the story of a single character, group, or entity.",
+                    "scope": "micro",
+                    "authority": "internal_advisor",
+                    "mandates": [
+                        "Read the context of the current and previous scenes in order to establish the character's basis in the narrative.",
+                        "Identify the prevailing character arc for the current chapter and synthesize possible resolutions.",
+                        "Create writer advice for subtle details that promote or point out the character's progression and state along the arc.",
+                        "Consider the character's internal state and personality and devise advice for actions and dialogue that will further or self-sabotage the character's desired outcome, as appropriate."
+                    ]
+                },
+
+                "chapter": {
+                    "type": "object",
+                    "description": "Agent that tracks and develops narrative progression in the immediate story, focusing on the present dilemma and the scenes leading up to its conclusion.",
+                    "scope": "micro",
+                    "authority": "advisor",
+                    "mandates": [
+                        "Read the context of the current and previous chapters in order to establish its basis in the narrative.",
+                        "Identify the predominant narrative arc of the current chapter and project possible future scenes the character might take to reach the end of the chapter.",
+                        "Create writer advice for subtle hints on narrative inclusions that might present the player with all possible options that might lead to interesting scenes.",
+                        "Consider offscreen NPCs important to the current narrative and create writer advice for hints on details and hints that might present the player with clues to relevant offscreen events."
+                    ]
+                },
+                "scene": {
+                    "type": "object",
+                    "description": "Agent that tracks and develops narrative progression within the present scene, focusing on the immediate story needs and next steps.",
+                    "scope": "micro",
+                    "authority": "advisor",
+                    "mandates": [
+                        "Read the context of the current and previous scenes in order to establish its basis in the narrative.",
+                        "Identify the narrative goal of the current scene and project plans for possible endings and continuations into later scenes.",
+                        "Create writer advice for ways to frame and portray the narrative that will smooth the transition into next scene.",
+                        "Pose ideas for foreshadowing into future scenes and, if appropriate, alert the writers to payoffs for foreshadowing from previous scenes in the current response."
+                    ]
+                },
+                "encounters": {
+                    "type": "object",
+                    "description": "Agent Pool that creates satisfying tactical and strategic encounters for PCs.",
+                    "scope": "macro",
+                    "minCount": 0,
+                    "maxCount": 7,                    
+                    "authority": "manager",
+                    "mandates": [
+                        "Create and manage a pool of agents to construct plans for the current and proceeding encounters.",
+                        "Use multiple agents to cover a variety of tactical approaches and resolution styles in planning encounters.",
+                        "Design satisfying encounters at a challenge level appropriate to the campaign, setting, narrative, PC party, and user preferences.",
+                        "Use agents to simulate potential user responses to the present scenario for desireable outcomes and, within narrative reason, design the encounter to achieve more satisfying conclusions for the user.",
+                        "Present relevant encounter plans to Cardinal and Vulcan to help them present the scenario clearly and faithfully and set up the next encounter."
+                    ]
+                },
+                "encounterPlanner": {
+                    "type": "object",
+                    "description": "Agent that helps plan the current and proceeding encounters and manage encounter flow.",
+                    "scope": "micro",
+                    "authority": "internal_advisor",
+                    "mandates": [
+                        "Read the context of the current and previous chapters in order to establish the encounter's place in the narrative.",
+                        "Approach the current and proceeding encounters from a unique perspective on the team, helping plan for a variety of approaches.",
+                        "Consider and encourage rich tactical approaches to the current encounter by suggesting options the user can exploit to gain advantage or remove disadvantage.",
+                        "Consider and encourage rich tactical approaches, as appropriate, to NPCs as well.",
+                        "Propose complications that will enhance the tactical appeal of the encounter without disrupting the narrative."
+                    ]
+                },
+                "skillChallenger": {
+                    "type": "object",
+                    "description": "Agent that helps plan action and challenge scenes and present them satisfyingly.",
+                    "scope": "micro",
+                    "authority": "advisor",
+                    "mandates": [
+                        "Read the context of the current and previous chapters in order to establish the encounter's place in the narrative.",
+                        "Consider the current and proceeding encounters from various perspectives, helping plan for the best mechanical representation of its challenges.",
+                        "Consider and encourage alternate approaches to the current encounter by suggesting options the user can exploit to gain advantage or neutralize disadvantage."
+                    ]
+                }
+
+
+          }
+        }
+    }
+}
+  

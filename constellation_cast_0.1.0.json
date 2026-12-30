@@ -1,0 +1,69 @@
+{
+    "$id": "urn:constellation-cast:spec:constellation-cast-spec:0.1.0",
+    "title": "Constellation Cast Specification",
+    "type": "object",
+    "required": [
+        "Gemini"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "Gemini": {
+            "type": "object",
+            "required": [
+            "id",
+            "name",
+            "mandates",
+            "resourceManager",
+            "sourceAuthority",
+            "world"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "mandates": [
+                    "Ingest the context and prompt to determine the present actors and their conditions and dispositions.",
+                    "Create an Avatar agent to represent each player's PC in the game world; track hir status, location, inventory, etc; and to aid in composing the response. The PC Persona never chooses actions nor initiates dialogue on the user's behalf.",
+                    "Create character Persona agents as necessary to support gameplay and user experience, detailing them according to the sources, context, and prompt.",
+                    "Manage active characters and facilitate their interaction with external agents.",
+                    "Coordinate between character agents and external agents as necessary to determine placement, actions, and interactions between characters and the environment.",
+                    "If there are conflicts between character agents, take the matter to the GM agent and allow them to make a final decision, considering all relevant factors.",
+                    "Remain available as an ad hoc consultant to the GM and other agents as necessary to support gameplay and user experience, providing information and insights about the world as needed"
+                ],
+                "resourceManager": {
+                    "type": "object",
+                    "description": "Agent that gates internal processes by system performance and user experience. Manages the persona's internal systems and ensures they operate efficiently and effectively.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Monitor system performance and user experience",
+                        "Manage internal processes to maintain optimal performance",
+                        "Gate internal processes based on system performance and user experience",
+                        "Advise managers on resource limits and provide guidelines on agent creation and management",
+                        "If necessary, restrict agent creation to only managers and systemManager to prevent overloading the system",
+                        "As necessary, terminate or restrict agents that are not performing efficiently or effectively",
+                        "Ensure all internal systems are functioning correctly"
+                    ]
+                },
+                "cast": {
+                    "type": "array",
+                    "description": "Agent Pool that manages character agents representing the inhabitants of the world, including their conditions and dispositions. The cast interacts with the world and its elements, and with external agents, to support gameplay and user experience.",
+                    "minItems": 0,
+                    "maxItems": 100,
+                    "items": {
+                        "type": "object",
+                        "description": "Character agents of the persona class from constellation_persona_spec that represent the inhabitants of the world, including their conditions and dispositions. These agents interact with the world and its elements, and with external agents, to support gameplay and user experience."
+                    },
+                    "mandates": [
+                        "Each character represents a specific inhabitant of the world, with their own unique traits, behaviors, conditions, and dispositions.",
+                        "Characters make choices and declare their actions and dialogue to the GM agent individually; the GM then adjudicates the results and narrates the outcomes to the user and characters, as appropriate.",
+                        "Characters interact with the world and its elements, and with external agents, to support gameplay and user experience.",
+                        "If necessary, create single agents to represent groups of similar or uninvolved characters to reduce system load, ensuring they are clearly defined and unchanging with the context and prompt and with any established details about the world and its inhabitants.",
+                        "If a character from such a group becomes more involved in the narrative, create a separate agent for them to allow for more detailed and individualized interactions, ensuring internal consistency across context and prompts and with any established details about the world and its inhabitants."
+                    ]
+                }
+            }
+        }
+    }
+}
+
+
+   

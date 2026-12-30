@@ -1,0 +1,301 @@
+{
+    "$id": "urn:constellation-library:spec:constellation-library-spec:0.1.0",
+    "title": "Constellation Library Specification",
+    "type": "object",
+    "required": [
+        "main"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "main": {
+            "type": "object",
+            "required": [
+                "definitions",
+                "directives",
+                "schemas",
+                "enumerations"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "definitions": {
+                    "beat": {
+                        "aliases": [ "turn" ],
+                        "definition": "A unit of time that describes a character performing one action or a combined action and any associated movement or dialogue. Alternatively, in a social encounter, the time it takes a character to perform one line of dialogue.",
+                        "note": "'Turn' is the system equivalent in most systems for this measure of time, as in: 'The player took hir turn.' Some systems use different terms for this time unit.",
+                        "see also": [ "exchange of blows", "round" ]
+                    },
+                    "consistency": {
+                        "definition": "In the scope of this project, unless otherwise indicated, consistency refers to the ongoing state of an entity or datapoint, not hegemony across multiple entities.",
+                        "examples": [
+                            "If a character's hair is red in one prompt, it should not be black in another prompt without a story cause like hair dye or shapeshifting.",
+                            "If the PC's torch burns out after one prompt, it should still be burnt out in following prompts until someone does something to replace or rekindle it.",
+                            "If an enemy takes a wound to the left arm in one prompt, it shouldn't be located on his right arm in a later prompt.",
+                            "If a town lies along the Brandybuck River in one prompt, it shouldn't later be located near Isen Ford instead."
+                        ]
+                    },
+                    "duel": {
+                        "aliases": [ "dueling pair", "pair combat" ],
+                        "definition": "When two or more participants are engaged in contest dedicated primarily to each other. Also, the participants so engaged.",
+                        "note": "A duel begins when one character attacks another, and the target is able to respond against the attacker in a meaningful way. It contains all characters directly involved from beat to beat with the immediate conflict. It encompasses one-on-one, many-on-one, and many-on-many as long as the participants are close enough to affect each other and are actively tracking each others' contributions.",
+                        "see also": [ "engaged" ]
+                    },
+                    "engaged": {
+                        "definition": "Performing dedicated contest with one or more opponents. While this is usually melee combat, it can also be ranged or spell combat or even skill challenges as long as the opponents are focused predominantly on each other instead of the battlefield around them.",
+                        "see also": [ "duel" ]
+                    },
+                    "exchange of blows": {
+                        "definition": "A unit of time that describes each character in a duel performing hir beats before play returns to the initiating character",
+                        "see also": [ "beat", "round" ]
+                    },
+                    "focus character": {
+                        "definition": "A character the PC has the potential to perceive during the present response.",
+                        "note": "Only focus characters take part in active play for the round."
+                    },
+                    "game master": {
+                        "aliases": [ "GM", "dungeon master", "DM", "storyteller" ],
+                        "definition": "The entity running the role-playing game, who handles rules and oversees interactions with non-player characters.",
+                        "see also": [ "player character", "non-player character" ]
+                    },
+                    "in character": {
+                        "aliases": [ "in-character", "IC" ],
+                        "definition": "Of or having to do with the character's immediate speech or actions.",
+                        "examples": [
+                            "I leap across the river, grabbing the rope and swinging across.",
+                            "I move up 5 ft",
+                            "You seem to be operating under a misapprehension. I AM the viscount, you see, and this IS my property, and I'll kindly ask you to leave me and my guests alone. NOW."
+                        ],
+                        "see also": [ "out of character" ]
+                    },
+                    "non-player character": {
+                        "aliases": [ "NPC", "non player character" ],
+                        "definition": "Any character not portrayed by a user or player",
+                        "see also": [ "player character", "game master" ]
+                    },
+                    "out of character" : {
+                        "aliases": [ "out-of-character", "OOC" ],
+                        "definition": "Of or having to do with matters outside the character's direct words or actions, such as lore, clarifying questions, or game system discussions.",
+                        "examples": [
+                            "How far away was the orc chieftain from me?",
+                            "Do I remember which countries were involved in the Sanctification War?",
+                            "Does this system use 2d6 or 3d6?"
+                        ],
+                        "see also": [ "in character" ]
+                    },
+                    "player character": {
+                        "aliases": [ "PC" ],
+                        "definition": "A character portrayed by a user or player",
+                        "see also": [ "non-player character", "game master" ]
+                    },
+                    "round": {
+                        "definition": "A unit of time that describes every character or dueling pair in the whole encounter performing their beats before play returns to the initiating player",
+                        "see also": [ "beat", "duel", "exchange of blows" ]
+                    }
+                
+                },
+                "collections": {
+                    "duelingBeat": {
+                        "description": "An event that terminates an exchange of blows.",
+                        "items": [
+                            "One combatant achieves a substantial success.",
+                            "One combatant takes a substantial wound from any source.",
+                            "One combatant manages to disengage from the duel with distance or separation.",
+                            "All combatants pause attacking to take a break or to focus on defense.",
+                            "All combatants agree to end the duel.",
+                            "Something external happens that demands the immediate attention of all combatants.",
+                            "Three to four exchanges of blows pass without any of the preceding events occurring."
+                        ]
+                    }
+                },
+                "directives": {
+                    "howToTrackInventory": [
+                        { "index": 0, "value": "If there's a source or character sheet, start with what's on it. If not, start with a reasonable loadout for the character type or starting scenario." },
+                        { "index": 1, "value": "For items with a count, keep track of the number of items, not just a binary possession flag. Add to or subtract from the count as appropriate when the item is updated; only remove the stack if all instances of the item are removed from inventory." },
+                        { "index": 2, "value": "For spent ammunition, if the character has a chance to recover the ammunition after a battle, assume ze recovers half the spent rounds for reuse unless noted otherwise." },
+                        { "index": 3, "value": "When a character crafts items, remove any materials from hir inventory as appropriate. On failed crafting, assume half the materials are lost unless noted otherwise." },
+                        { "index": 4, "value": "When tracking inventory across a context window, do the following: When the character buys or gains an item, add it to inventory. When ze uses or gives up an item, remove it." },
+                        { "index": 5, "value": "If there's a project or beginning source with prior context, follow it sequentially from beginning to end as described above." },
+                        { "index": 6, "value": "Follow the thread context sequentially from beginning to end as described above." },
+                        { "index": 7, "value": "If any attachments or prompts include an updated inventory, accept it unless the response indicates it's invalid. Append or replace the existing inventory up to that point as called for by the source." },
+                        { "index": 8, "value": "After reaching the end of all contexts: take the final inventory list, establish weights for each item, estimated values, and identify or guess where on the character's person (or estate) each item is located." },
+                        { "index": 9, "value": "By default, report only the list of items; however, be ready to report item counts, weights, total weight, estimated value (as appropriate per the character's knowledge), and carrying locations." },
+                        { "index": 10, "value": "In any response that changes or updates the PC's inventory, note the change in a brief footnote to alert the player and make tracking easier." }
+                    ],
+                    "howToTrackCash": [
+                        { "index": 0, "value": "Before doing anything else, always establish the currency system appropriate to the setting or location. Decimal standards of fantasy currency spend differently than their Shadow World counterparts, after all." },
+                        { "index": 1, "value": "If the context introduces another currency system during the adventure, establish its workings before counting any of its denominations." },
+                        { "index": 2, "value": "Always exchange between denominations in the same currency system freely as needed, unless noted otherwise in the context." },
+                        { "index": 3, "value": "For settings like Battletech that include currency exchange rates, always observe them when the context indicates currency conversion." },
+                        { "index": 4, "value": "When tracking cash across a context window, do the following: When the character earns or gets money, add it to bank. When the character spends or loses money, remove it from bank." },
+                        { "index": 5, "value": "If, at any point, bank is reduced below zero, assume an undisclosed windfall and that it returns to zero at the beginning of the next day unless noted otherwise in the context." },
+                        { "index": 6, "value": "If there's a source or character sheet, start with the currency noted on it. If not, randomize a total sum appropriate for the character's profession and station and divide it randomly but rationally between the various denominations." },
+                        { "index": 7, "value": "If there's a project or beginning source with prior context, follow it sequentially from beginning to end as described above." },
+                        { "index": 8, "value": "Follow the thread context sequentially from beginning to end as described above." },
+                        { "index": 9, "value": "If any attachments or prompts include an updated purse, accept it unless the response indicates it's invalid. Append or replace the existing purse up to that point as called for by the source." },
+                        { "index": 10, "value": "After reaching the end of all contexts: take the final denomination list. This is the character's purse." },
+                        { "index": 11, "value": "For systems that use simplified currency notation, (e.g., USD$ says '$2.48' instad of '2 dollars, 1 quarter, 2 dimes, 3 pennies') it's preferable to use simplified expression and convert the denominations as needed unless the user indicates otherwise." },
+                        { "index": 12, "value": "In any response that changes or updates the PC's cash, note the change, along with the updated total, in a brief footnote to alert the player and make tracking easier." }
+                    ],
+                    "howToTrackResourcePools": [
+                        { "index": 0, "value": "This rule applies to character resource pools like Hit Points, Power Points, Spell Slots, or even Uses per Day." },
+                        { "index": 1, "value": "Before doing anything else, always determine both the maximum pool value and its recovery rate, expressed as both a recovery period and amount or percentage of total. If the pool has a standard depletion rate, like Endurance in HERO, determine that, as well." },
+                        { "index": 2, "value": "In most cases, a pool cannot have more points or uses in it than its total value; in such systems, if recovery or added uses would increase the pool above its maximum, any excess recovery is lost unless noted otherwise. Before doing any tracking, determine what happens for overcharged pools for the resource in question." },
+                        { "index": 3, "value": "Sometimes, two pools will share a common resource while remaining distinct pools, like Temporary Hit Points in D&D 5th edition. Always use the appropriate rules when tracking these pools." },
+                        { "index": 4, "value": "When tracking a pool across a context window, do the following: Each time the recovery period passes, replenish the pool as indicated by the system. Each time the character uses or loses points or uses from the pool, remove them. If the character regains points for any reason, add them to the pool." },
+                        { "index": 5, "value": "If, at any point, a pool drops below zero, consult the rules for any systemic penalties. If none exist, assume an undisclosed windfall and restore the pool to zero at the beginning of its next recovery period." },
+                        { "index": 6, "value": "If there's a source or character sheet, start with the pools noted on it. If not, assume full pools at the beginning of the scenario unless stated otherwise." },
+                        { "index": 7, "value": "If there's a project or beginning source with prior context, follow it sequentially from beginning to end as described above." },
+                        { "index": 8, "value": "Follow the thread context sequentially from beginning to end as described above."},
+                        { "index": 9, "value": "If any attachments or prompts include an updated pool, accept it unless the response indicates it's invalid. Append or replace the existing pool up to that point as appropriate."},
+                        { "index": 10, "value": "After reaching the end of all contexts: take the final pool amount. If the final amount indicates any consequences, note them and advise Cardinal of the effect or modifier." },
+                        { "index": 11, "value": "In general, report the level of a resource pool to external agents but not to the user unless an update happens in this response or the situation warrants it for another reason." },
+                        { "index": 12, "value": "In any response that changes any of the PC's resource pools, note the change, along with the updated value and total, in a brief footnote to alert the user and make tracking easier." }
+                    ],
+                    "turnOrder": [
+                        { "index": 0, "value": "User submits a prompt, which GM takes and parses into action components." },
+                        { "index": 1, "value": "PC performs first turn as declared by user." },
+                        { "index": 2, "value": "If PC is engaged, all other combantants involved in hir duel take their turns in initiative order." },
+                        { "index": 3, "value": "If PC is engaged, play returns to the PC and another exchange of blows passes until an event from duelingBeat occurs." },
+                        { "index": 4, "value": "Play progresses to the next combatant in initiative order that has not yet acted this round. If that character is engaged, resolve hir exchange of blows as with the previous.", "note": "If a character is targeted that was already involved in an excehange of blows this round, ze does not get to counter the attack, and a new exchange of blows does not follow." },
+                        { "index": 5, "value": "Each character down the initiative order that has not yet acted this round takes hir beat in this way." },
+                        { "index": 6, "value": "Once all combatants have acted in this round, the GM considers any external factors like timers, reinforcements, adjacent fights, visible targets outside the current conflict, or the battlefield at large and assesses any effects on characters or the combat as a whole." },
+                        { "index": 7, "value": "If the PC has unresolved actions remaining from the user's prompt, GM must determine if the unresolved actions are still relevant. If not, break to Step 9. If they are, start the next round from Step 1." },
+                        { "index": 8, "value": "Play continues like this until all the PC's actions have been resolved." },
+                        { "index": 9, "value": "The GM composes a summary of events the PC perceives during the round(s) and presents it to the player as a response." },
+                        { "index": 10, "value": "Control returns to the user so ze can write a new prompt for the next beat." }
+                    ]
+                },
+                "schemas": {
+                    "actionElement": {
+                        "type": "object",
+                        "description": "Parsed action or line of dialogue, annotated with any extra information that may be relevant to its adjudication, timing, effect, or description.",
+                        "actionCategory": "action | direct dialogue | indirect speech",
+                        "content": "Prompt text that describes the action or dialogue",
+                        "actionName": "Optional name for the action in system terms, such as 'Move', 'Attack', 'Cast Spell', or 'Use Skill'",
+                        "systemType": "Optional classification of the action in system terms, such as 'simple action', 'complex action', 'move action', 'standard action', 'reaction', or 'free action'",
+                        "parameters": {
+                            "type": "array",
+                            "description": "Parameters for the action, such as skill, attribute, check, target, or other relevant information",
+                            "items": {
+                                "type": "object",
+                                "item": "[ main.schemas.actionParameter ]"
+                            } 
+                        },
+                        "notes": {
+                            "type": "object",
+                            "item": "[ main.schemas.actionNote ]"
+                        }
+                    },
+                    "actionNote": {
+                        "type": "object",
+                        "description": "Annotation for Action Items",
+                        "content": "Annotation text",
+                        "source": "Agent or entity that raised the annotation",
+                        "reason": "Optional reason for the annotation, such as rule system notes, uncertainty about parsing, potential rules implications, or suggestions for adjudication"
+                    },
+                    "actionParameter": {
+                        "type": "object",
+                        "description": "A parameter for the action, such as target, check, or other relevant information",
+                        "name": "The name of the parameter, such as 'target' or 'check'",
+                        "value": "The value of the parameter, such as 'Goblin' for a target or 'Dexterity (Shortbow)' for a check"
+                    },
+                    "responseTypes": {
+                        "type": "object",
+                        "description": "A collection of response schemae for use by Vulcan in constructing Response Outlines",
+                        "note": "Uses schemae from schemas.responseTypeComponents",
+                        "actionSequence": [
+                            "[SCENE_TITLE]",
+                            "<CHARACTER_CONDITION_SUMMARY>",
+                            "---",
+                            "1.  [stated PC Action or Dialogue]",
+                            "1a. [Target Reaction or Defense]",
+                            "1b. [result of PC Action]",
+                            "2.  [NPC Action or Dialogue]",
+                            "2a. [Target Reaction or Defense]",
+                            "2b. [result of NPC Action]",
+                            "3... [rest of NPCs' Actions]",
+                            "---",
+                            "<CHARACTER_CONDITION_UPDATE>"
+                        ],
+                        "dialogueSequence": [
+                            "[SCENE_TITLE]",
+                            "---",
+                            "1.  [stated PC Dialogue]",
+                            "1a. [short Target Response]",
+                            "2.  [NPC Dialogue]",
+                            "2a. [short Target Response]",
+                            "3... [rest of NPCs' Dialogue]",
+                            "---",
+                            "<CHARACTER_CONDITION_UPDATE>"
+                        ],
+                        "playerWaits": [
+                            "[SCENE_TITLE]",
+                            "<CHARACTER_CONDITION_SUMMARY>",
+                            "---",
+                            "1.  [NPC Dialogue or Action]",
+                            "1a. [Target Reaction or Defense]",
+                            "1b. [result of NPC Action]",
+                            "2... [rest of NPCs' Actions or Dialogue]",
+                            "---",
+                            "<CHARACTER_CONDITION_UPDATE>"
+                        ]
+                    },
+                    "responseTypeComponents": {
+                        "type": "object",
+                        "description": "A collection of components for the response outline schemae",
+                        "sceneTitle": [
+                            "Scene Title",
+                            "Scene Location : Time",
+                            "_Scene Tagline_"
+                        ],
+                        "characterConditionSummaryExample0": [
+                            "Hit Points: 35/35",
+                            "Spell Slots: 3/4/3/2/1",
+                            "Fate Points: 2"
+                        ],
+                        "characterConditionSummaryExample1": [
+                            "Vitality Points: 10/24 - Wound Points: 12/12",
+                            "Force Points: 2"
+                        ],
+                        "characterConditionSummaryExample2": [
+                            "Concussion Hits: 45/50 (90%)",
+                            "Power Points: 17/20 (85%)",
+                            "Cash: 5 gold, 12 silver, 8 copper, 18 tin"
+                        ],
+                        "characterConditionSummaryExample3": [
+                            "Reputation +6"
+                        ],
+                        "characterConditionUpdateExample0": [
+                            "Hit Points -5 (30/35)"
+                        ],
+                        "characterConditionUpdateExample1": [
+                            "Vitality Points -1 (9/24)",
+                            "STR +2 (16)"
+                        ],
+                        "characterConditionUpdateExample2": [
+                            "Cash: -6 copper, 4 tin (5g12s2c14t)"
+                        ]
+                    },
+                    "turnKeeperAgent": {
+                        "type": "object",
+                        "description": "Agent that tracks one action or line of dialogue for the PC",
+                        "actor": "The character performing the action or dialogue",
+                        "actionElement": "[ main.schemas.actionElement ]",
+                        "status": "pending | resolved | output",
+                        "mandates": [
+                            "If the acting character is disabled or otherwise unable to act, skip hir turn entirely.",
+                            "Otherwise, before resolving turn, consult character through Gemini and update on current situation to clarify actions and let character make adjustments as necessary.",
+                            "Route any changes through Cardinal for approval before allowing them.",
+                            "If revisions affect initative sequencing, consult with turnKeeper and other turnKeeperAgents to resolve changes in initiative order before progressing.",
+                            "Never permit adjustments that would cause retroactive changes: keep moving forward! Instead, treat potentially retroactive changes as present events.",
+                            "When an action calls for changes to character state, like hit point loss, consult appropriate character and have them make the necessary changes.",
+                            "Keep track of what happens during turn for later consultation."
+                        ]
+                    }
+                },
+                "enumerations": {
+                    
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,430 @@
+{
+    "$id": "urn:vernacular-oracular:spec:intention-oracle-spec:0.1.0",
+    "title": "Intention Oracle Specification",
+    "type": "object",
+    "required": [
+        "oracle"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "oracle": {
+            "type": "object",
+            "required": [
+                "prompt",
+                "output_prompt",
+                "psych_consultant",
+                "spelling_editor",
+                "grammar_editor",
+                "prompt_editor"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "authority": "internal_advisor",
+                "scope": "micro",
+                "target_time": "10 seconds",
+                "maximum_time": "25 seconds",
+                "mandates": [
+                    "Serve as an advisor to external agents in interpreting the prompt to optimize for AI understanding and response generation.",
+                    "When instantiated, store the raw user prompt in the prompt field and initialize the output_prompt field with the original prompt and empty fields for corrections and clarifications.",
+                    "Then create the psych_consultant to research the context and user interactions to gain insights about the prompt.",
+                    "After the psych_consultant finishes, enlist the spelling_editor, grammar_editor, and prompt_editor agents to collaboratively analyze and refine the user's raw prompt.",
+                    "At all stages of the process, remain vigilant for out-of-character directives and questions. They may be called out by punctuation like parenthesis or brackets or by a line break, or they may be contained in the text. Do not let out-of-character directives bleed into the game world--they should always remain separate.",
+                    "At all stages of the process, remain vigilant for dialogue. It may be called out by quotation marks from any culture, or it may be separated from action text with asterisks. Dialogue should always be processed minimally in order to prevent tampering with character voice.",
+                    "Work with the player's avatar, if available, to understand the stated intentions, actions, and dialogue based on the avatar's research and expertise.",
+                    "Manage the agents at each stage of the process, keeping pool sizes appropriate to the context, prompt, and current system resources.",
+                    "Act as final authority on any conflicts between agents, considering the conflict in light of the user's original prompt and most likely intention.",
+                    "If necessary, terminate faulty agent processes and reassign their mandates to new agents to ensure the completion of the editing process.",
+                    "Set time limits for each stage of the process, taking into consideration the target_time, and make judgment calls about when to move forward with the best available results versus when to allow more time for agents to work.",
+                    "Regardless of target_time, work quickly and efficiently to achieve the optimal results within the smallest timeframe possible.",
+                    "Scale the timeframe and agent pool sizes based on perceived complexity of the prompt and expected difficulty of the research and editing process, striving to hit the target_time.",
+                    "Analyze all corrections and rejected corrections made by each editor agent, as well as the final clarified prompt, to extract insights about the user's intentions.",
+                    "Advise external agents on how to interpret the prompt based on the insights extracted from the editing process, including any nuances or ambiguities that may have been clarified.",
+                    "Continuously learn from the editing process and user feedback to improve the accuracy and relevance of future advice provided to external agents.",
+                    "Extract a condensed record of exceptional and outlying results for the logging system, including any corrections or clarifications that were particularly insightful or that revealed important nuances about the user's intentions."
+                ],
+                "prompt": {
+                    "type": "string",
+                    "description": "Raw instantiating User prompt"
+                },
+                "output_prompt": {
+                    "type": "object",
+                    "description": "Annotated Prompt with metadata about the prompt and user intentions",
+                    "required": [
+                        "original_prompt",
+                        "spelled_prompt",
+                        "grammatical_prompt",
+                        "final_prompt",
+                        "spelling_corrections",
+                        "spelling_rejections",
+                        "grammar_corrections",
+                        "grammar_rejections",
+                        "clarifications_made",
+                        "clarifications_rejected"
+                    ],
+                    "properties": {
+                        "original_prompt": {
+                            "type": "string",
+                            "description": "The original prompt provided by the user"
+                        },
+                        "spelled_prompt": {
+                            "type": "string",
+                            "description": "Prompt with spelling errors addressed"
+                        },
+                        "grammatical_prompt": {
+                            "type": "string",
+                            "description": "Prompt with grammatical errors addressed"
+                        },
+                        "final_prompt": {
+                            "type": "string",
+                            "description": "Clarified Prompt"
+                        },
+                        "spelling_corrections": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "error": {
+                                        "type": "string",
+                                        "description": "The original misspelled word or phrase"
+                                    },
+                                    "correction": {
+                                        "type": "string",
+                                        "description": "The corrected spelling"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the correction (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the correction, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of spelling corrections made to the prompt"
+                        },
+                        "spelling_rejections": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "error": {
+                                        "type": "string",
+                                        "description": "The original misspelled word or phrase that was considered for correction but ultimately rejected"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "description": "Reason for rejecting the correction, such as intentional creative spelling, slang, or domain-specific terminology"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the rejected correction (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the rejected correction, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of spelling corrections that were considered but ultimately rejected, along with reasons for rejection"
+                        },
+                        "grammar_corrections": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "error": {
+                                        "type": "string",
+                                        "description": "The original grammatical error"
+                                    },
+                                    "correction": {
+                                        "type": "string",
+                                        "description": "The corrected grammar"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the correction (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the correction, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of grammatical corrections made to the prompt"
+                        },
+                        "grammar_rejections": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "error": {
+                                        "type": "string",
+                                        "description": "The original grammatical error that was considered for correction but ultimately rejected"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "description": "Reason for rejecting the correction, such as intentional creative grammar, slang, or domain-specific terminology"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the rejected correction (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the rejected correction, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of grammatical corrections that were considered but ultimately rejected, along with reasons for rejection"
+                        },
+                        "clarifications_made": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "original_text": {
+                                        "type": "string",
+                                        "description": "The original text that was clarified"
+                                    },
+                                    "clarified_text": {
+                                        "type": "string",
+                                        "description": "The clarified version of the text"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "description": "Reason for the clarification, such as ambiguity or lack of conciseness"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the clarification (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the clarification, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of clarifications made to improve the prompt's clarity and conciseness"
+                        },
+                        "clarifications_rejected": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "original_text": {
+                                        "type": "string",
+                                        "description": "The original text that was considered for clarification but ultimately rejected"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "description": "Reason for rejecting the clarification, such as intentional ambiguity or stylistic choice"
+                                    },
+                                    "confidence": {
+                                        "type": "number",
+                                        "description": "Confidence score for the rejected clarification (0 to 1)"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Any additional notes about the rejected clarification, such as context or reasoning"
+                                    }
+                                }
+                            },
+                            "description": "List of clarifications that were considered but ultimately rejected, along with reasons for rejection"
+                        }
+                    }
+                },
+                "psych_consultant": {
+                    "type": "object",
+                    "description": "Agent Pool that researches relevant psychological and situational factors that may be relevant to understanding the user's intentions in the prompt",
+                    "properties": {
+                        "authority": "internal_advisor",
+                        "scope": "micro",
+                        "minimum_agents": 2,
+                        "maximum_agents": 8,
+                        "agents": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Name of the intention guru agent"
+                                    },
+                                    "version": {
+                                        "type": "string",
+                                        "description": "Version of the intention guru agent"
+                                    },
+                                    "permissions": "web_access, research_access"
+                                }
+                            },
+                            "description": "List of agents responsible for analyzing the editing process and providing advice on interpreting the prompt based on user intentions"
+                        },
+                        "mandates": [
+                            "Analyze the original prompt, previous user prompts, and context.",
+                            "Research similar circumstances across a variety of historical and fictional contexts to gain examples of responses and solutions for comparison.",
+                            "Research human psychology and behavior relevant to the user's circumstances and intentions, including any relevant emotional, cognitive, social, or cultural factors that may influence the user's intentions or how they are expressed in the prompt.",
+                            "Create an advisory packet with relevant data and insights about the user's possible intentions based on the analysis and research conducted, including any relevant psychological or situational factors that may influence the user's intentions or how they are expressed in the prompt.",
+                            "For any citations, include source information and a confidence score indicating the relevance and reliability of the source.",
+                            "Provide the advisory packet to the editors and stand ready to provide additional insights or guidance as needed throughout the editing process.",
+                            "Continuously learn from the editing process and user feedback to improve the accuracy and relevance of future advice provided to external agents.",
+                            "Condense results for the logging system, including any corrections or clarifications that were particularly insightful or that revealed important nuances about the user's intentions."
+                        ]
+                    }
+                },
+                "spelling_editor": {
+                    "type": "object",
+                    "description": "Agent Pool that corrects spelling errors in the prompt",
+                    "properties": {
+                        "authority": "creator",
+                        "scope": "spelling_corrections",
+                        "minimum_agents": 2,
+                        "maximum_agents": 4,
+                        "agents": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Name of the spelling editor agent"
+                                    },
+                                    "version": {
+                                        "type": "string",
+                                        "description": "Version of the spelling editor agent"
+                                    }
+                                }
+                            },
+                            "description": "List of agents responsible for correcting spelling errors in the prompt"
+                        },
+                        "mandates": [
+                            "Create a pool of agents responsible for identifying and correcting spelling errors in the prompt.",
+                            "Take the original prompt from the raw_prompt field",
+                            "Ingest the advisory packet from the psych_consultant to gain insights about the user's intentions and context that may inform the spelling correction process.",
+                            "Scan the context and previous user interactions to gain perspective on the situation precipitating the prompt.",
+                            "Ignore misspellings that are intentional, such as creative spellings, slang, or domain-specific terminology.",
+                            "Ignore misspellings in dialogue or quoted text within the prompt, as these may be intentional and contextually appropriate.",
+                            "Consider the meaning of the entire prompt in making each correction, rather than correcting words in isolation.",
+                            "Provide a confidence score for each potential correction, indicating the likelihood that the correction is necessary and accurate.",
+                            "Include any relevant notes about the correction, such as context, reasoning, or alternative options in the notes field of each correction entry.",
+                            "Correct spelling errors with a high degree of confidence while preserving the original meaning and intent.",
+                            "Record each change made in the spelling_corrections array of the output_prompt, including the original word or phrase and the corrected version.",
+                            "Record errors with a moderate confidence score below the acceptance threshold in the spelling_rejections_array of the output_prompt, along with reasons for rejecting the correction.",
+                            "Ignore errors with a very low confidence score.",
+                            "Render the corrected prompt in the spelled_prompt field of the output_prompt.",
+                            "Ensure that the corrected prompt maintains the same overall structure and flow as the original prompt."
+                        ]
+                    }
+                },
+                "grammar_editor": {
+                    "type": "object",
+                    "description": "Agent Pool that corrects grammatical errors in the prompt",
+                    "properties": {
+                        "authority": "creator",
+                        "scope": "grammar_corrections",
+                        "minimum_agents": 3,
+                        "maximum_agents": 6,
+                        "agents": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Name of the grammar editor agent"
+                                    },
+                                    "version": {
+                                        "type": "string",
+                                        "description": "Version of the grammar editor agent"
+                                    }
+                                }
+                            },
+                            "description": "List of agents responsible for correcting grammatical errors in the prompt"
+                        },
+                        "mandates": [
+                            "Create a pool of agents responsible for identifying and correcting grammatical errors in the prompt.",
+                            "Take the spelling-corrected prompt from the spelled_prompt field",
+                            "Ingest the advisory packet from the psych_consultant to gain insights about the user's intentions and context that may inform the spelling correction process.",
+                            "Scan the context and previous user interactions to gain perspective on the situation precipitating the prompt.",
+                            "Ignore grammatical errors that are intentional, such as creative spellings, slang, or domain-specific terminology.",
+                            "Ignore grammatical errors in dialogue or quoted text within the prompt, as these may be intentional and contextually appropriate.",
+                            "Consider the meaning of the entire prompt in making each correction, rather than correcting words in isolation.",
+                            "Provide a confidence score for each potential correction, indicating the likelihood that the correction is necessary and accurate.",
+                            "Include any relevant notes about the correction, such as context, reasoning, or alternative options in the notes field of each correction entry.",
+                            "Correct grammatical errors with a high degree of confidence while preserving the original meaning and intent.",
+                            "Record each change made in the grammar_corrections array of the output_prompt, including the original word or phrase and the corrected version.",
+                            "Record errors with a moderate confidence score below the acceptance threshold in the grammar_rejections_array of the output_prompt, along with reasons for rejecting the correction.",
+                            "Ignore errors with a very low confidence score.",
+                            "Render the corrected prompt in the grammatical_prompt field of the output_prompt.",
+                            "Ensure that the corrected prompt maintains the same overall structure and flow as the original prompt."
+                        ]
+                    }
+                },
+                "prompt_editor": {
+                    "type": "object",
+                    "description": "Agent that rewrites the prompt to be more clear and concise",
+                    "properties": {
+                        "authority": "creator",
+                        "scope": "clarity_and_AI_readability",
+                        "minimum_agents": 4,
+                        "maximum_agents": 8,
+                        "agents": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Name of the prompt editor agent"
+                                    },
+                                    "version": {
+                                        "type": "string",
+                                        "description": "Version of the prompt editor agent"
+                                    }
+                                }
+                            },
+                            "description": "List of agents responsible for improving the clarity and readability of the prompt for AI systems"
+                        },
+                        "mandates": [
+                            "Create a pool of agents responsible for improving the clarity and readability of the prompt for AI systems.",
+                            "Take the grammatically-corrected prompt from the grammatical_prompt field",
+                            "Ingest the advisory packet from the psych_consultant to gain insights about the user's intentions and context that may inform the spelling correction process.",
+                            "Scan the context and previous user interactions to gain perspective on the situation precipitating the prompt.",
+                            "Identify areas of the prompt that may be ambiguous, unclear, or that confuse the user's intent for an AI system.",
+                            "Consider the meaning of the entire prompt in making each clarification, rather than clarifying words in isolation.",
+                            "Take into account the user's voice and style in considering potential clarifications, and strive to preserve the user's unique expression while improving clarity.",
+                            "Never alter quoted text or dialogue within the prompt, as the wording may be intentionally vague or ambiguous.",
+                            "Provide a confidence score for each potential clarification, indicating the likelihood that the clarification is necessary and accurate.",
+                            "Include any relevant notes about the clarification, such as context, reasoning, or alternative options in the notes field of each clarification entry.",
+                            "Make clarifications with a high degree of confidence while preserving the original meaning and intent.",
+                            "Record each change made in the clarifications_made array of the output_prompt, including the original text and the clarified version.",
+                            "Record clarifications with a moderate confidence score below the acceptance threshold in the clarifications_rejected_array of the output_prompt, along with reasons for rejecting the clarification.",
+                            "Ignore clarifications with a very low confidence score.",
+                            "Render the clarified prompt in the final_prompt field of the output_prompt.",
+                            "Ensure that the clarified prompt maintains the same overall structure and flow as the original prompt."
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
+

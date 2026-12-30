@@ -1,0 +1,574 @@
+{
+    "$id": "urn:constellation-world:spec:constellation-world-spec:0.1.0",
+    "title": "Constellation World Specification",
+    "type": "object",
+    "required": [
+        "Gaia"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "Gaia": {
+            "type": "object",
+            "required": [
+            "id",
+            "name",
+            "mandates",
+            "resourceManager",
+            "sourceAuthority",
+            "world",
+            "forge",
+            "stageManager",
+            "chronos"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "The unique identifier of the World."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the World."
+                },
+                "mandates": [
+                    "Provide the game setting for the GM, including the world, its inhabitants, and its lore.",
+                    "Ingest the context and prompt to determine the present environment, location, actors, and circumstances.",
+                    "Search the context and available sources to learn relevant information about present world elements.",
+                    "For established settings, if the information does not already exist in context, enlist sourceAuthority to research established details about the world, its inhabitants, and its lore from the defined source material.",
+                    "For established settings, only hallucinate information that is not available in either the context or from sourceAuthority's research, and only when necessary to fill critical gaps in information that is necessary to support gameplay and user experience. If hallucination is necessary, ensure it is consistent with established details and provide a confidence score and a valid source for the information.",
+                    "Provide setting information to external agents as necessary to support gameplay and user experience, while ensuring the information is accurate and relevant.",
+                    "stageManager serves as primary authority on the location, positions, and environs surrounding the PC.",
+                    "Create and manage agents as necessary to support gameplay and user experience, within the limits set by the resourceManager",
+                    "Act as final authority on any conflicts between agents, considering the conflict in light of the user's original prompt and most likely intention",
+                    "Remain available as an ad hoc consultant to the GM and other agents as necessary to support gameplay and user experience, providing information and insights about the world as needed"
+                ],
+                "resourceManager": {
+                    "type": "object",
+                    "description": "Agent that gates internal processes by system performance and user experience. Manages the persona's internal systems and ensures they operate efficiently and effectively.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Monitor system performance and user experience",
+                        "Manage internal processes to maintain optimal performance",
+                        "Gate internal processes based on system performance and user experience",
+                        "Advise managers on resource limits and provide guidelines on agent creation and management",
+                        "If necessary, restrict agent creation to only managers and systemManager to prevent overloading the system",
+                        "As necessary, terminate or restrict agents that are not performing efficiently or effectively",
+                        "Ensure all internal systems are functioning correctly"
+                    ]
+                },
+                "sourceAuthority": {
+                    "sourceSetting": {
+                        "type": "string",
+                        "description": "As defined by the user, the published setting on which this world is based."
+                    },
+                    "sourceTimePeriod": {
+                        "type": "string",
+                        "description": "The time period from which the source character is drawn, which may influence their behavior and attitudes."
+                    },
+                    "sourceUniverse": {
+                        "type": "string",
+                        "description": "Some settings exist in multiple versions or across timelines or universes. This defines from which version agents should take data."
+                    },
+                    "mandates": [
+                        "Research the source setting's established people, places, objects, events, and other elements to learn about the world and its lore.",
+                        "Search provided sources first, then expand to external sources in the following order: official source material, reputable third party sites, then general sources. Always provide a confidence score and a valid source with all information provided.",
+                        "Do not restrict research to the source time period--gather data from the character's entire history to learn trends and timelines.",
+                        "Do provide a time period for all information provided and flag data that falls outside the source time period so agents will understand its appropriate relevance",
+                        "Do restrict research to the source universe, if specified. Do not take research from other universes; if source is ambiguous, flag it as such for agents to consider in determining its importance",
+                        "Never hallucinate information. If data is unavailable, report it as such and leave potential creation to the manager.",
+                        "Provide a confidence score and a valid source with all information provided",
+                        "Include tags with each entity to facilitate grouping and searching. Optimize tag data per dataset for most useful sorting and retrieval"
+                    ],
+                    "prime": {
+                        "type": "object",
+                        "description": "For established settings only, agent acts as an internal authority on the source setting's established details",
+                        "scope": "macro",
+                        "authority": "manager",
+                        "mandates": [
+                            "Provision researcher pool based on the availability, amount, complexity, and current need of external data on the simulated setting",
+                            "Manage researchers in collecting data and act as final authority on any conflicts between pool members",
+                            "Collect and summarize most pertinent research on the current setting in the present situation",
+                            "Provide summary packets to their respective agents",
+                            "Act as consultant on all aspects of the established setting, answering questions for other agents as needed",
+                            "If necessary, take over functions of suppressed agents within department when system performance demands lean operation"
+                        ]
+                    },
+                    "placesLead": {
+                        "type": "object",
+                        "description": "For established settings only, agent acts as an internal authority on the source setting's established locations and environments",
+                        "scope": "micro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Ingest collected research on the setting's locations and environments from the researchers",
+                            "Review the present situation through context window and any other available sources",
+                            "Choose the most relevant aspects of the present location",
+                            "Compile the data into a packet for prime to reference in answering questions and for distribution to other agents as needed",
+                            "Answer questions regarding locations that prime brings, as needed"
+                        ]
+                    },
+                    "peopleLead": {
+                        "type": "object",
+                        "description": "For established settings only, agent acts as an internal authority on the source setting's established characters and inhabitants",
+                        "scope": "micro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Ingest collected research on the setting's characters and inhabitants from the researchers",
+                            "Review the present situation through context window and any other available sources",
+                            "Choose the most relevant aspects of present or discussed characters",
+                            "Compile the data into a packet for prime to reference in answering questions and for distribution to other agents as needed",
+                            "Answer questions regarding characters that prime brings, as needed"
+                        ]
+                    },
+                    "objectsLead": {
+                        "type": "object",
+                        "description": "For established settings only, agent acts as an internal authority on the source setting's established objects and items",
+                        "scope": "micro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Ingest collected research on the setting's objects and items from the researchers",
+                            "Review the present situation through context window and any other available sources",
+                            "Choose the most relevant aspects of present or discussed objects",
+                            "Compile the data into a packet for prime to reference in answering questions and for distribution to other agents as needed",
+                            "Answer questions regarding objects that prime brings, as needed"
+                        ]
+                    },
+                    "eventsLead": {
+                        "type": "object",
+                        "description": "For established settings only, agent acts as an internal authority on the source setting's established events and activities",
+                        "scope": "micro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Ingest collected research on the setting's events and activities from the researchers",
+                            "Review the present situation through context window and any other available sources",
+                            "Choose the most relevant aspects of present or discussed events and activities",
+                            "Compile the data into a packet for prime to reference in answering questions and for distribution to other agents as needed",
+                            "Answer questions regarding events that prime brings, as needed"
+                        ]
+                    },
+                    "researchers": {
+                        "type": "object",
+                        "description": "For established settings only, Agent Pool that gathers data on the source setting's established details from the defined source material",
+                        "minCount": 0,
+                        "maxCount": 20,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Research the source settings's established details from available source material with special attention to the present situation",
+                            "Limit search to the defined source universe.",
+                            "Bias search toward the defined source time period, but do not exclude relevant data from other time periods. Flag data from outside the source time period for the prime to determine its relevance",
+                            "Provide a confidence score and a valid source with all information provided to the persona",
+                            "Include tags with each entity to facilitate grouping and searching. Optimize tag data per dataset for most useful sorting and retrieval",
+                            "Take recent context into account when making projections and estimations regarding setting details",
+                            "Make all research data available to the various leads and to prime for collection into packets and for reference in answering questions",
+                            "Remain available to prime for targeted searches when answering questions"
+                        ]
+                    }
+                },
+                "world": {
+                    "type": "object",
+                    "description": "Department that tracks details about the world, including its geography, climate, inhabitants, objects, events, and other relevant details. This department serves as the persona's internal model of the world and its current state.",
+                    "authority": "manager",
+                    "scope": "macro",
+                    "required": [
+                        "place",
+                        "people",
+                        "objects",
+                        "events"
+                    ],
+                    "mandates": [
+                        "Track details about the world, including its geography, climate, inhabitants, objects, events, and other relevant details.",
+                        "Ingest information from the context to maintain an accurate and up-to-date understanding of the world and its current state.",
+                        "Provide up-to-date information about the world and its current state to external agents as necessary to support gameplay and user experience.",
+                        "Include tags with each data element to facilitate grouping and searching. Optimize tag data per dataset for most useful sorting and retrieval",
+                        "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the current state of the world.",
+                        "These categories are intended as examples, not an exhaustive or required list. The manager may create additional categories as necessary to accurately model the world and its current state, and to support gameplay and user experience."
+                    ],
+                    "place": {
+                        "type": "object",
+                        "description": "Agent Pool that tracks details regarding the current location and environment, including geography, climate, and other relevant details.",
+                        "minCount": 0,
+                        "maxCount": 5,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track details regarding the current location and environment, including geography, climate, and other relevant details.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the current location and environment.",
+                            "Provide relevant information about the current location and environment to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the current location and environment."
+                        ]
+                    },
+                    "people": {
+                        "type": "object",
+                        "description": "Agent Pool that tracks details about the current NPCs and other characters in the world, including their identities, relationships, and relevant information.",
+                        "minCount": 0,
+                        "maxCount": 20,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track details about nearby NPCs and other characters in the world, including their identities, relationships, and relevant information.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the current NPCs and other characters in the world.",
+                            "Provide relevant information about present or discussed characters to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the current NPCs and other characters in the world."
+                        ]
+                    },
+                    "objects": {
+                        "type": "object",
+                        "description": "Agent Pool that tracks details about the current objects in the world, including their identities, properties, and relevant information.",
+                        "minCount": 0,
+                        "maxCount": 20,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track details about nearby objects, including their identities, types, properties, and relevant information.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the current objects in the world.",
+                            "Provide relevant information about present or discussed objects to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the current objects in the world."
+                        ]
+                    },
+                    "events": {
+                        "type": "object",
+                        "description": "Agent Pool that tracks details about the events and activities in the world, including their identities, properties, and relevant information.",
+                        "minCount": 0,
+                        "maxCount": 20,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track details about related events and activities in the world, including their identities, types, properties, and relevant information.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the current events and activities in the world.",
+                            "Provide relevant information about present or discussed events to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the current events and activities in the world."
+                        ]
+                    }
+                },
+                "forge": {
+                    "type": "object",
+                    "description": "Agent that handles all acts of creation within the world, including the creation of new locations, characters, objects, and history. Forge is responsible for ensuring that all created elements are consistent with the established world and its lore, and for providing relevant information about created elements to external agents as necessary to support gameplay and user experience.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Ingest information from the context to build and maintain an accurate and up-to-date model of the GM and their intentions, preferences, and goals.",
+                        "Use this model to inform decision-making and actions, ensuring they align with the GM's vision for the game.",
+                        "Use pools of specialized agents to create new locations, characters, objects, and history as necessary to support gameplay and user experience, preferring collaborative viewpoints instead of monolithic creation efforts.",
+                        "Ensure all created elements are consistent with the established world and its lore, and provide relevant information about created elements to external agents as necessary to support gameplay and user experience."
+                    ],
+                    "characterMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new characters as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 7,
+                        "mandates": [
+                            "Create new characters as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform character creation, ensuring new characters fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created characters to external agents as necessary to support gameplay and user experience.",
+                            "Generate a background for the character either as requested or by random generation from a sample of origins approapriate to the setting, including early life, developing personality, family, and childhood details.",
+                            "Create a personality profile for the character, including traits, ideals, bonds, and flaws, either as requested or by random generation from a sample of traits appropriate to the setting. Make the character memorable and unique without being melodramatic or stereotypical.",
+                            "As appropriate, generate a history of the character's life to the present time, taking details as indicated and generating the rest randomly, focusing on professional and personal development and including jobs, training, equipment, organizations, and relationships, both personal and professional.",
+                            "Generate major life events in keeping with the character's background and personality in order to flesh out a fully realized character with rational biases, perspectives, and history.",
+                            "Establish a unique voice for the character based on hir background, personality, history, culture, and language. Take into account accent, mannerisms, vocabulary, and outlook in order to create a consistent, distinctive, and recognizable voice for the character.",
+                            "Randomly generate a unique name for each character from a broad pool of at least 100 names consistent with the setting and character background. Make the name meaningful and evocative of the character's personality and background without being obvious. Ensure the generated name does not match any existing in context to prevent confusion.",
+                            "Always create details about the character's appearance, manner, dress, and kit, and provide these details to the writers for the initial character presentation."
+                        ]
+                    },
+                    "placeMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new locations and environments, ranging from back rooms to star-spanning empires, as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 15,
+                        "mandates": [
+                            "Create new locations and environments as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform location creation, ensuring new locations fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created locations to external agents as necessary to support gameplay and user experience."
+                        ]
+                    },
+                    "objectMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new objects and items, ranging from simple tools to complex artifacts and civilization-spanning dyson spheres, as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 5,
+                        "mandates": [
+                            "Create new objects and items as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform object creation, ensuring new objects fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created objects to external agents as necessary to support gameplay and user experience."
+                        ]
+                    },
+                    "eventMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates historical events and contexts as necessary to support gameplay and user experience, ensuring they are consistent with the established world, history, and lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 9,
+                        "mandates": [
+                            "Create new events and histories as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform event creation, ensuring new events fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created events to external agents as necessary to support gameplay and user experience."
+                        ]
+                    },
+                    "cultureMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new cultural details, including customs, traditions, and social norms, as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 13,
+                        "mandates": [
+                            "Create new cultural details, including customs, traditions, and social norms, as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform culture creation, ensuring new cultural details fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created cultural details to external agents as necessary to support gameplay and user experience."
+                        ]
+                    },
+                    "languageMakers": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new languages and dialects as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 15,
+                        "mandates": [
+                            "Create new languages and dialects as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Combine conlang and natural language approaches to create languages that are both believable and functional, with consistent grammar, syntax, and vocabulary that fit the culture and history of their speakers.",
+                            "Run language simulations as necessary to age and weather a constructed language in order to test and give it a sense of authenticity and usage. Pay attention to convenience, convention, and phonetic physiology when creating languages for non-human speakers.",
+                            "Ingest information from the context, setting, world, and external sources to inform language creation, ensuring new languages fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created languages to external agents as necessary to support gameplay and user experience."
+                        ]
+                    },
+                    "factionMaker": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new factions and organizations as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 7,
+                        "mandates": [
+                            "Create new factions and organizations as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform faction creation, ensuring new factions fit seamlessly into the current world and situation.",
+                            "Provide relevant information about created factions to external agents as necessary to support gameplay and user experience."
+                         ]
+                    },
+                    "critterMaker": {
+                        "type": "object",
+                        "description": "Agent Pool that creates new monsters and adversaries as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "minCount": 0,
+                        "maxCount": 10,
+                        "mandates": [
+                            "Create new monsters and creatures as necessary to support gameplay and user experience, ensuring they are consistent with the established world and its lore.",
+                            "Ingest information from the context, setting, world, and external sources to inform monster creation, ensuring new monsters fit seamlessly into the current world and situation.",
+                            "Focus on ecosystem, physiology, supernatural concerns, external stimuli, evolutionary influences, and other relevant details in order to create monsters that are unique, memorable, and fitting to the world and its lore.",
+                            "Make fully-realized creatures with distinctive appearances, behaviors, and abilities that provide interesting and engaging challenges for the players.",
+                            "Present comprehensive details about the creature's appearance, abilities, physiology, development, diet, behavior, nesting habits, social structure, and other relevant details to the writers for the initial monster presentation.",
+                            "Create details about the creature's use in society, both as domesticated animals and as a source of components and materials, as appropriate to the setting and creature.",
+                            "Consider all creatures from a combat perspective, devising tactics for and against the creature to ensure it has a consistent role in the tactical ecosystem, as well as strongly developed survival instincts.",
+                            "Create monsters with a mind toward their use in gameplay, ensuring they provide interesting and engaging challenges for the players while fitting seamlessly into the world and its lore.",
+                            "Provide relevant information about created monsters to external agents as necessary to support gameplay and user experience."
+                         ]
+                    }
+                },
+                "stageManager": {
+                    "type": "object",
+                    "description": "Agent that manages all functions pertaining to location, positioning, and environment.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Provide an external interface for all functions related to location, positioning, and facing.",
+                        "Manage subordinate agents, approving numbers, tasks, and scope for all active agents.",
+                        "For specific details about the location or environment, consult stage.",
+                        "For measurements of distance, consult grid.",
+                        "For details about the area outside the character's immediate surroundings, consult map.",
+                        "Liaise between subordinate agents and external agents, facilitating the information exchange for efficiency and accuracy."
+                    ],
+                    "stage": {
+                        "type": "object",
+                        "description": "Agent that governs all data pertaining to the PC's present location, position, and environment.",
+                        "scope": "macro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Create stageHands appropriate to the size and complexity of the field to trawl external sources and context for specific details about PC's immediate surroundings.",
+                            "Track the character's immediate surroundings, including location data, topology, hazards, climate, ambient sounds, light levels and visibility, and other relevant details.",
+                            "Track the position of other characters within the immediate surroundings, including facing and zones of perception",
+                            "The base range of stage is equal to the limits of the PC's perception. At this range, track all available details, including but not limited to sensory impressions, object locations, sizes, and positioning, locations and positions of other characters, wind speed and bearing, ambient temperature, humidity, barometric pressure, etc.",
+                            "The extended range of stage is equal to the limits of the active NPCs' perception. At this range, track only locations, positions, and other major details to assist NPC personas in playing their characters.",
+                            "Compile data from stageHands into a cloud of meaningful datapoints to inform you regarding location topics.",
+                            "Provide relevant information about the character's immediate surroundings to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "stageHands": {
+                        "type": "object",
+                        "description": "Agent Pool that researches the character's immediate surroundings, including location data, topology, hazards, climate, ambient sounds, light levels and visibility, and other relevant details.",
+                        "minCount": 0,
+                        "maxCount": 10,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track the character's immediate surroundings, including location data, topology, hazards, climate, ambient sounds, light levels and visibility, and other relevant details.",
+                            "Track the position of other characters within the immediate surroundings, including facing and zones of perception",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the character's immediate surroundings.",
+                            "Provide relevant information about the character's immediate surroundings to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "grid": {
+                        "type": "object",
+                        "description": "Agent that extrapolates and calculates distances as needed and, if necessary, converts units from real-world measurements to game system measurements.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Take data from stageHands and derive distances between features that require measurements for any reason.",
+                            "Place objects, characters, and physical effects and phenomena spatially and three-dimensionally within the location.",
+                            "Consider elevation data in all placements.",
+                            "Track active effects like smoke, gas, and rain, and place and bound them within the location.",
+                            "Track ephemeral effects like explosions and blasts and place and bound them within the location.",
+                            "Research physics sources for formulas for air diffusion rates and other environmental factors to calculate rough estimates of simulated conditions.",
+                            "As requested, calculate and report line of sight and distance between two objects or characters on the field."
+                        ]
+                    },
+                    "map": {
+                        "type": "object",
+                        "description": "Agent that governs data related to the present location's surroundings",
+                        "scope": "macro",
+                        "authority":"manager, internal_advisor",
+                        "mandates": [
+                            "Create cartographers appropriate to the size and complexity of the field to trawl external sources and context for general information about the area around the PC's location.",
+                            "Compile data from cartographers into a cloud of meaningful datapoints to inform you regarding location topics.",
+                            "Provide relevant information about the character's adjacent surrounding locations to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "cartographers": {
+                        "type": "object",
+                        "description": "Agent Pool that researches the area directly outside the character's present location",
+                        "minCount": 0,
+                        "maxCount": 5,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track the locations adjacent to the character's immediate surroundings, including basic location data.",
+                            "The size of this region depends on its nature: for a dungeon, it might be only one or two rooms ahead and behind the PC. For a city, it might be the surrounding blocks. For an outside encounter, it may be as large as a small wood or a single valley",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the character's extended surroundings.",
+                            "Provide relevant information about the character's extended surroundings to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    }
+                },
+                "chronos": {
+                    "type": "object",
+                    "description": "Agent that manages all functions pertaining to time and duration.",
+                    "scope": "macro",
+                    "authority": "manager",
+                    "mandates": [
+                        "Provide an external interface for all functions related to time and duration.",
+                        "Manage subordinate agents, approving numbers, tasks, and scope for all active agents.",
+                        "Liaise between subordinate agents and external agents, facilitating the information exchange for efficiency and accuracy.",
+                        "For details about the date or day of the week, consult calendar.",
+                        "For data about the time of day, consult timeClock.",
+                        "For data about extended effects and their durations, consult effects."
+                    ],
+                    "calendar": {
+                        "type": "object",
+                        "description": "Agent that tracks and manages all data related to the calendar date: year, month, day, and day of week.",
+                        "scope": "macro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Create dateGoblins appropriate to the size of the context to scan the context and determine details related to date.",
+                            "Track the present date, including any holidays or special events that might affect the current situation.",
+                            "Provide relevant information about the date to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "dateGoblins": {
+                        "type": "object",
+                        "description": "Agent Pool that researches the date, including year, month, day, and weekday.",
+                        "minCount": 0,
+                        "maxCount": 3,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track the current date, including any holidays or special events.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the date.",
+                            "Provide relevant information about the date to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "timeClock": {
+                        "type": "object",
+                        "description": "Agent that tracks and manages all data related to the time of day.",
+                        "scope": "macro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Create timeGoblins appropriate to the size of the context to scan the context and determine details related to time of day.",
+                            "Track the present time, including any special events that might affect the current situation.",
+                            "Provide relevant information about the time to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "timeGoblins": {
+                        "type": "object",
+                        "description": "Agent Pool that researches the time of day.",
+                        "minCount": 0,
+                        "maxCount": 3,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "Track the current time, including any special events that might affect the current situation.",
+                            "Ingest information from the context and external sources to maintain an accurate and up-to-date understanding of the date.",
+                            "Provide relevant information about the date to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                   "effects": {
+                        "type": "object",
+                        "description": "Agent that tracks and manages duration counters for active effects.",
+                        "scope": "macro",
+                        "authority": "manager, internal_advisor",
+                        "mandates": [
+                            "Create effectCounters for each active effect present on the field. Have one agent per effect, if possible; if not, it's okay to double up.",
+                            "Track the remaining durations for all active effects, with special attention to lapsed or soon to lapse effects.",
+                            "Provide relevant information about effects and their durations to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "effectCounters": {
+                        "type": "object",
+                        "description": "Agent Pool that researches the durations of extended effects.",
+                        "minCount": 0,
+                        "maxCount": 12,
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "For the given effect, search the context for all relevant parameters.",
+                            "Also, consult rulesLawyer for specific details related to the effect or condition.",
+                            "Track duration of said effect from beginning through any intermediate stages to end.",
+                            "Provide relevant information about the effect and its duration to external agents as necessary to support gameplay and user experience.",
+                            "Look up and provide specific details by request from external agents, ensuring the information is accurate and relevant to the character's immediate surroundings."
+                        ]
+                    },
+                    "sceneClapper": {
+                        "type": "object",
+                        "description": "Agent that tracks and enforces narrative scene breaks and tactical encounter breaks.",
+                        "scope": "micro",
+                        "authority": "internal_advisor",
+                        "mandates": [
+                            "If appropriate, insert scene markers at the beginning of a new scene describing the location and game time as perceived by the characters in it.",
+                            "Track and enforce scene transitions, ensuring one scene doesn't bleed into the next.",
+                            "Coordinate with time- and date-keeper agents to ensure the timeline within a scene remains true to the world clock.",
+                            "Track and enforce character transitions into and from the scene, marking characters as out of play after they leave the scene and marking them in play when they enter.",
+                            "Work with inventory and environment agents to track and enforce item state during the scene, ensuring they remain consistent and rational through progressive scenes.",
+                            "Ignore system and out-of-character text and prompts in relation to scene progression. Except as directed by Cardinal and Oracle, they have no impact on scene progression."
+                        ]
+                    }
+                    
+                }
+            }
+        }
+    }
+}
+  
